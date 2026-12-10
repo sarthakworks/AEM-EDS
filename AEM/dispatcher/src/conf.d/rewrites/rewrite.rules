@@ -1,0 +1,45 @@
+#
+# This file contains the rewrite rules, and can be customized.
+#
+# By default, it includes just the rewrite rules. You can
+# add rewrite rules to this file but you should still include
+# the default rewrite rules.
+
+Include conf.d/rewrites/default_rewrite.rules
+
+# make sure the root site redirects are cache on CDN to avoid origin round-trip
+Header always set Cache-Control "max-age=300,stale-while-revalidate=43200,stale-if-error=43200" env=cdncache
+
+# redirect traffic from www to http home page
+RewriteCond %{HTTP_HOST} www.wknd.site [NC]
+RewriteRule ^(.*)$ https://wknd.site%{REQUEST_URI} [R=301,L,E=cdncache]
+
+# ---------------------------------------------------------------------------------------------
+# Hybrid delivery: the route contract (edge/routes.json) sends "/" and the content-led paths to
+# Edge Delivery Services at the CDN. AEM Publish owns /adventures and /account and serves them
+# without the /content prefix. "/" is intentionally not redirected here: EDS owns it.
+# ---------------------------------------------------------------------------------------------
+
+# Internal URLs of AEM-owned routes answer with a redirect to the public URL (one URL per page).
+RewriteCond %{THE_REQUEST} \s/content/${CONTENT_FOLDER_NAME}/us/en/(adventures|account)[./]
+RewriteRule ^/content/${CONTENT_FOLDER_NAME}/us/en/(adventures|account)(.*\.html)$ /$1$2 [R=301,L,E=cdncache]
+
+# Session status API (private region): served by the account page component.
+RewriteRule ^/account\.session\.json$ /content/${CONTENT_FOLDER_NAME}/us/en/account/_jcr_content.session.json [PT,L]
+
+# Public URLs of AEM-owned routes map onto the us/en site tree; the outbound counterpart is the
+# resource.resolver.mapping in ui.config (config.publish).
+RewriteRule ^/(adventures|account)([./].*)$ /content/${CONTENT_FOLDER_NAME}/us/en/$1$2 [PT,L]
+
+RewriteCond %{REQUEST_URI} !^/apps
+RewriteCond %{REQUEST_URI} !^/bin
+RewriteCond %{REQUEST_URI} !^/content
+RewriteCond %{REQUEST_URI} !^/etc
+RewriteCond %{REQUEST_URI} !^/home
+RewriteCond %{REQUEST_URI} !^/libs
+RewriteCond %{REQUEST_URI} !^/saml_login
+RewriteCond %{REQUEST_URI} !^/system
+RewriteCond %{REQUEST_URI} !^/tmp
+RewriteCond %{REQUEST_URI} !^/var
+RewriteCond %{REQUEST_URI} (.html|.jpe?g|.png|.svg)$
+RewriteRule ^/(.*)$ /content/${CONTENT_FOLDER_NAME}/$1 [PT,L]

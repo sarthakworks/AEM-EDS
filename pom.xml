@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Repository-level reactor. Cloud Manager builds the root pom.xml of a repository, so this
+    aggregator makes the AEM project in AEM/ buildable from the root of this single repository.
+    eds/ is not built by Maven: Edge Delivery Services code is delivered by AEM Code Sync from a
+    mirror of eds/ (see docs/deployment.md).
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.sarthakworks.wknd</groupId>
+    <artifactId>wknd-hybrid-reactor</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <name>WKND hybrid (AEM + EDS) - Repository Reactor</name>
+
+    <modules>
+        <module>AEM</module>
+    </modules>
+</project>

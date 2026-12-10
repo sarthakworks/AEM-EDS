@@ -1,0 +1,8 @@
+{
+  "resource.resolver.mapping": [
+    "/content/wknd/us/en/adventures</adventures",
+    "/content/wknd/us/en/account</account",
+    "/content/wknd/</",
+    "/:/"
+  ]
+}

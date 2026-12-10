@@ -1,0 +1,13 @@
+<!--/*
+    Global header or footer owned by Edge Delivery Services (route contract: edge/routes.json).
+    The <aem-embed> web component loads the EDS fragment and its block code into a shadow root, so
+    the same navigation is authored once (da.live) and rendered on both EDS and AEM pages.
+    The light-DOM children are the fallback shown until the embed renders, or if it cannot load.
+*/-->
+<sly data-sly-use.embed="com.adobe.aem.guides.wknd.core.models.EdsEmbed"/>
+<script type="module" src="${embed.scriptUrl @ context='uri'}"></script>
+<aem-embed class="cmp-eds-embed cmp-eds-embed--${embed.type}"
+           type="${embed.type}"
+           url="${embed.url @ context='uri'}">
+    <a data-sly-test="${embed.type == 'header'}" class="cmp-eds-embed__fallback" href="/">WKND</a>
+</aem-embed>

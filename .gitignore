@@ -1,0 +1,28 @@
+# AEM SDK (download from the Software Distribution portal, never commit)
+.sdk/
+aem-sdk-*.zip
+crx-quickstart/
+
+# secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# aem up / aem content local state (includes the Experience Workspace token)
+.hlx/
+
+# IDE and tool state (the VS Code modernize extension writes hooks with local paths here)
+.github/modernize/
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# build and tooling output
+node_modules/
+target/
+coverage/
+.playwright-mcp/
+*.log

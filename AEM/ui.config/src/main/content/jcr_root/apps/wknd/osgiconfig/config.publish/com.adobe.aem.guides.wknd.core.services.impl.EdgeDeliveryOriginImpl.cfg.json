@@ -1,0 +1,3 @@
+{
+  "origin": "$[env:EDS_ORIGIN;default=]"
+}

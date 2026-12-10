@@ -1,0 +1,11 @@
+#
+# This file contains the cache rules, and can be customized.
+#
+# By default, it includes the default rules.
+#
+
+$include "./default_rules.any"
+
+# Route "account" (see edge/routes.json) is user-specific: never write it to the Dispatcher cache,
+# not even for anonymous requests. Responses also carry "Cache-Control: private, no-store".
+/0100 { /glob "/content/wknd/*/*/account*" /type "deny" }

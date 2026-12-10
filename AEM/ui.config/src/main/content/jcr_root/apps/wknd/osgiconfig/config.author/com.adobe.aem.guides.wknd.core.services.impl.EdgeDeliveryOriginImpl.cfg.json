@@ -1,0 +1,3 @@
+{
+  "origin": "$[env:EDS_PREVIEW_ORIGIN;default=https://main--wknd-eds--sarthakworks.aem.page]"
+}

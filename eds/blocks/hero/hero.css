@@ -1,0 +1,58 @@
+.hero-container .hero-wrapper {
+  max-width: unset;
+  padding: 0;
+}
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 40px 24px;
+  min-height: 420px;
+  color: var(--background-color);
+}
+
+/* keeps text readable on any image; painted above the image (both z-index -1, later wins) */
+.hero::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(to top, rgb(0 0 0 / 60%), transparent 70%);
+}
+
+.hero > div {
+  width: 100%;
+  max-width: 1164px;
+  margin: 0 auto;
+}
+
+.hero h1 {
+  margin-bottom: 0.2em;
+  color: var(--background-color);
+}
+
+.hero picture {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  object-fit: cover;
+  box-sizing: border-box;
+}
+
+.hero img {
+  /* authored images arrive as <picture> on aem.page and as a plain <img> from ./content locally */
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+
+@media (width >= 900px) {
+  .hero {
+    padding: 40px 32px;
+  }
+}

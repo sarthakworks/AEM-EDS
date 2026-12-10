@@ -1,0 +1,74 @@
+.adventures .adventures-config {
+  display: none;
+}
+
+.adventures .adventures-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.adventures .adventures-card a:any-link {
+  display: block;
+  height: 100%;
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+.adventures .adventures-card-image {
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background-color: var(--light-color);
+}
+
+.adventures .adventures-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.adventures .adventures-card a:hover img {
+  transform: scale(1.04);
+}
+
+.adventures .adventures-card-body {
+  padding: 16px 0;
+}
+
+.adventures .adventures-card-body h3 {
+  margin: 4px 0;
+  font-size: var(--heading-font-size-s);
+}
+
+.adventures .adventures-card a:hover h3 {
+  box-shadow: inset 0 -6px var(--brand-color);
+  display: inline;
+}
+
+.adventures .adventures-card-meta,
+.adventures .adventures-card-price {
+  margin: 0;
+  color: var(--dark-color);
+  font-size: var(--body-font-size-xs);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.adventures .adventures-card-price {
+  margin-top: 8px;
+}
+
+/* reserved space while the data loads, so the cards do not shift the layout */
+.adventures .adventures-placeholder {
+  aspect-ratio: 3 / 3;
+  background: linear-gradient(var(--light-color) 66%, transparent 66%);
+}
+
+.adventures .adventures-fallback {
+  grid-column: 1 / -1;
+}

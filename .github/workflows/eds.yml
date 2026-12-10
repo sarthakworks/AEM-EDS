@@ -1,0 +1,28 @@
+# Edge Delivery Services code in eds/: lint and unit tests.
+name: EDS
+
+on:
+  pull_request:
+    paths:
+      - 'eds/**'
+  push:
+    branches: [main]
+    paths:
+      - 'eds/**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: eds
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: eds/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test

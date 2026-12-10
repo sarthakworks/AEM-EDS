@@ -1,0 +1,16 @@
+{
+  "name": "wknd-edge-contract",
+  "private": true,
+  "description": "Route contract for the WKND hybrid (AEM Publish + Edge Delivery Services) domain",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "generate": "node generate.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "yaml": "^2.6.0"
+  }
+}

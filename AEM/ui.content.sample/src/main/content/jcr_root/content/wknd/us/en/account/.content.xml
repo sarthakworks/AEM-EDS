@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Route "account" (edge/routes.json): AEM Publish owns /account.*.
+    This page is public (it is the login page for its subtree, see LoginSelectorHandler) and its
+    resource type binds the session status servlet behind /account.session.json.
+-->
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    jcr:primaryType="cq:Page">
+    <jcr:content
+        cq:template="/conf/wknd/settings/wcm/templates/content-page-template"
+        jcr:description="Sign in to your WKND account to read members-only stories."
+        jcr:primaryType="cq:PageContent"
+        jcr:title="Your WKND Account"
+        sling:resourceType="wknd/components/account-page">
+        <root
+            jcr:primaryType="nt:unstructured"
+            sling:resourceType="wknd/components/container"
+            layout="responsiveGrid">
+            <container
+                cq:styleIds="[1554340406437]"
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="wknd/components/container"
+                layout="responsiveGrid">
+                <title
+                    jcr:primaryType="nt:unstructured"
+                    jcr:title="Your WKND Account"
+                    sling:resourceType="wknd/components/title"
+                    type="h1"/>
+                <text
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="wknd/components/text"
+                    text="&lt;p>Members get early access to new adventures and exclusive stories from our guides. Sign in to continue to the members area.&lt;/p>"
+                    textIsRich="true"/>
+                <experiencefragment
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="wknd/components/experiencefragment"
+                    fragmentVariationPath="/content/experience-fragments/wknd/language-masters/en/site/sign-in/sign-in-page">
+                    <cq:responsive jcr:primaryType="nt:unstructured">
+                        <default
+                            jcr:primaryType="nt:unstructured"
+                            offset="0"
+                            width="6"/>
+                    </cq:responsive>
+                </experiencefragment>
+            </container>
+        </root>
+    </jcr:content>
+    <members-only/>
+</jcr:root>

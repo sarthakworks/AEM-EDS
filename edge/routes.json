@@ -1,0 +1,159 @@
+{
+  "$comment": "Route contract: the single source of truth for which delivery owner serves each public URL on the shared domain. Edit this file, then run `npm run generate` in ./edge. Generated: ../config/cdn.yaml (Adobe-managed CDN, production) and ../local-edge/nginx/routes.conf (local edge). Patterns are PCRE, evaluated against the URL path (no query string), first match wins.",
+  "defaultOrigin": "aem-publish",
+  "origins": {
+    "aem-publish": {
+      "owner": "AEM Publish + Dispatcher (AEM/)",
+      "cdn": "default AEM origin of the environment",
+      "local": "dispatcher:80"
+    },
+    "eds": {
+      "owner": "Edge Delivery Services (eds/, published from the sarthakworks/wknd-eds mirror; content: da.live)",
+      "cdn": "main--wknd-eds--sarthakworks.aem.live",
+      "local": "host.docker.internal:3000"
+    }
+  },
+  "routes": [
+    {
+      "id": "home",
+      "origin": "eds",
+      "pattern": "^/(index\\.plain\\.html)?$",
+      "purpose": "Home page. Content-led, same for everyone, SEO-critical."
+    },
+    {
+      "id": "magazine",
+      "origin": "eds",
+      "pattern": "^/magazine(\\.plain\\.html|/.*)?$",
+      "purpose": "Magazine articles. High volume, template-driven, migrated from AEM Sites."
+    },
+    {
+      "id": "about-faqs",
+      "origin": "eds",
+      "pattern": "^/(about-us|faqs)(\\.plain\\.html)?$",
+      "purpose": "Simple informational pages."
+    },
+    {
+      "id": "campaigns",
+      "origin": "eds",
+      "pattern": "^/campaigns(\\.plain\\.html|/.*)?$",
+      "purpose": "Campaign landing pages owned by marketing; fast to author and publish."
+    },
+    {
+      "id": "global-fragments",
+      "origin": "eds",
+      "pattern": "^/(nav|footer)(\\.plain\\.html)?$|^/fragments/",
+      "purpose": "Global navigation and footer, also embedded into AEM pages via <aem-embed>."
+    },
+    {
+      "id": "eds-code",
+      "origin": "eds",
+      "pattern": "^/(scripts|styles|blocks|fonts|icons)/",
+      "purpose": "EDS code bus (JS/CSS/fonts/icons), shared with AEM pages for the global shell."
+    },
+    {
+      "id": "eds-media",
+      "origin": "eds",
+      "pattern": "^/(.+/)?media_[0-9a-f]+\\.[a-z0-9]+$",
+      "purpose": "EDS media bus (images authored in da.live)."
+    },
+    {
+      "id": "eds-platform",
+      "origin": "eds",
+      "pattern": "^/(favicon\\.ico|robots\\.txt|sitemap\\.xml|sitemap-eds\\.xml|query-index\\.json|placeholders\\.json)$|^/\\.rum/",
+      "purpose": "Site-level files and Operational Telemetry (RUM) collection."
+    },
+    {
+      "id": "adventures",
+      "origin": "aem-publish",
+      "pattern": "^/adventures(\\.|/)",
+      "purpose": "Adventure catalogue: Content Fragment driven, MSM/i18n, complex components. Dispatcher maps to /content/wknd/us/en/adventures."
+    },
+    {
+      "id": "account",
+      "origin": "aem-publish",
+      "pattern": "^/account(\\.|/)",
+      "purpose": "Sign-in and members-only area (CUG). User-specific: private, no-store. Includes /account.session.json."
+    },
+    {
+      "id": "aem-platform",
+      "origin": "aem-publish",
+      "pattern": "^/(content|etc\\.clientlibs|libs|graphql|system|conf|etc|home)/",
+      "purpose": "AEM delivery paths: DAM, clientlibs, persisted queries, login, ContextHub."
+    }
+  ],
+  "redirects": [
+    {
+      "id": "adventures-canonical",
+      "pattern": "^/adventures/?$",
+      "location": "/adventures.html"
+    },
+    {
+      "id": "account-canonical",
+      "pattern": "^/account/?$",
+      "location": "/account.html"
+    },
+    {
+      "id": "legacy-home",
+      "pattern": "^/us/en(\\.html|/)?$",
+      "location": "/"
+    },
+    {
+      "id": "legacy-members-only",
+      "pattern": "^/us/en/magazine/members-only\\.html$",
+      "location": "/account/members-only.html"
+    },
+    {
+      "id": "legacy-magazine",
+      "pattern": "^/us/en/magazine(/.*)?\\.html$",
+      "location": "/magazine\\1"
+    },
+    {
+      "id": "legacy-info-pages",
+      "pattern": "^/us/en/(about-us|faqs)\\.html$",
+      "location": "/\\1"
+    },
+    {
+      "id": "legacy-adventures",
+      "pattern": "^/us/en/adventures(/.*)?\\.html$",
+      "location": "/adventures\\1.html"
+    }
+  ],
+  "examples": {
+    "/": "eds",
+    "/index.plain.html": "eds",
+    "/magazine": "eds",
+    "/magazine/western-australia": "eds",
+    "/magazine/western-australia.plain.html": "eds",
+    "/about-us": "eds",
+    "/faqs": "eds",
+    "/campaigns/summer-trails": "eds",
+    "/nav.plain.html": "eds",
+    "/footer.plain.html": "eds",
+    "/scripts/aem-embed.js": "eds",
+    "/blocks/header/header.js": "eds",
+    "/magazine/media_1f0a20136d57db477c73b7633d273c158825a2056.jpeg": "eds",
+    "/.rum/1": "eds",
+    "/robots.txt": "eds",
+    "/adventures.html": "aem-publish",
+    "/adventures/bali-surf-camp.html": "aem-publish",
+    "/account.html": "aem-publish",
+    "/account.session.json": "aem-publish",
+    "/account/members-only.html": "aem-publish",
+    "/content/dam/wknd-shared/en/adventures/bali-surf-camp/adobestock-175749320.jpg": "aem-publish",
+    "/etc.clientlibs/wknd/clientlibs/clientlib-site.min.css": "aem-publish",
+    "/graphql/execute.json/wknd-shared/adventures-all": "aem-publish",
+    "/system/sling/login/j_security_check": "aem-publish",
+    "/magazine-archive": "aem-publish",
+    "/aboutus": "aem-publish"
+  },
+  "redirectExamples": {
+    "/adventures": "/adventures.html",
+    "/account/": "/account.html",
+    "/us/en.html": "/",
+    "/us/en/magazine.html": "/magazine",
+    "/us/en/magazine/western-australia.html": "/magazine/western-australia",
+    "/us/en/magazine/members-only.html": "/account/members-only.html",
+    "/us/en/faqs.html": "/faqs",
+    "/us/en/adventures/bali-surf-camp.html": "/adventures/bali-surf-camp.html"
+  }
+}

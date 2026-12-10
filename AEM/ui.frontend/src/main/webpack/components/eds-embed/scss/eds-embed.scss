@@ -1,0 +1,39 @@
+/*
+ * Host element of the EDS-owned global header/footer (wknd/components/eds-embed).
+ * The embed renders into a shadow root, so only the host box is styled here: reserve the
+ * header height up front so the late-loading navigation does not shift the page (CLS).
+ * --nav-height is declared by the EDS styles on :host and wins once they have loaded.
+ */
+aem-embed.cmp-eds-embed {
+    display: block;
+}
+
+/* The EDS header sits in the page flow: drop the space WKND reserved for its fixed header */
+body:has(aem-embed.cmp-eds-embed--header) {
+    --headerHeight: 0px;
+    --headerMobileHeight: 0px;
+}
+
+/* header and footer span the full page width, without the grid gutter */
+.eds-embed.aem-GridColumn {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+aem-embed.cmp-eds-embed--header {
+    min-height: var(--nav-height, 64px);
+}
+
+aem-embed.cmp-eds-embed--footer {
+    min-height: 200px;
+}
+
+.cmp-eds-embed__fallback {
+    display: inline-block;
+    padding: 16px 24px;
+    font-family: $font-family-serif;
+    font-size: 24px;
+    font-weight: $font-weight-bold;
+    color: $text-color;
+    text-decoration: none;
+}
