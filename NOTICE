@@ -1,0 +1,24 @@
+AEM-EDS: WKND on AEM Publish and Edge Delivery Services, one domain
+Copyright 2026 sarthakworks
+
+Unless a folder or file states otherwise, this repository is licensed under the
+Apache License, Version 2.0 (see LICENSE).
+
+It contains third-party work under its own licence:
+
+- AEM/        Derived from adobe/aem-guides-wknd (https://github.com/adobe/aem-guides-wknd)
+              Copyright (c) 2020 Adobe. MIT License, see AEM/LICENSE.
+              Includes the WKND sample content and images shipped by that project.
+
+- eds/        Derived from adobe/aem-boilerplate (https://github.com/adobe/aem-boilerplate)
+              Copyright Adobe. Apache License 2.0, see eds/LICENSE.
+              eds/scripts/aem-embed.js is adapted from adobe/aem-embed
+              (https://github.com/adobe/aem-embed), Apache License 2.0.
+
+- eds/fonts/  Asar, Copyright (c) 2014-2015 Sorkin Type Co, Copyright 2014 Pria Ravichandran.
+              Source Sans 3, Copyright 2010-2020 Adobe, Reserved Font Name 'Source'.
+              Both unmodified, SIL Open Font License 1.1: see eds/fonts/asar-OFL.txt and
+              eds/fonts/source-sans-3-OFL.txt.
+
+Adobe, Adobe Experience Manager and Edge Delivery Services are trademarks of Adobe.
+WKND is a fictional brand created by Adobe for demonstration purposes.

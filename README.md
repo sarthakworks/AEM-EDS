@@ -41,3 +41,9 @@ local-edge/dev.sh smoke       # route ownership, redirects, cache scope, user A/
 
 To compare with or pull from upstream, fetch it into a scratch clone and diff the folder, for
 example `git diff --no-index <clone> AEM`.
+
+## License
+
+Apache License 2.0 ([LICENSE](LICENSE)), except third-party parts that keep their own licence:
+`AEM/` is MIT (from aem-guides-wknd), `eds/` is Apache-2.0 (from aem-boilerplate) and the fonts in
+`eds/fonts/` are SIL OFL 1.1. See [NOTICE](NOTICE).
