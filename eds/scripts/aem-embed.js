@@ -142,7 +142,7 @@ class AEMEmbed extends HTMLElement {
 
 if (!customElements.get('aem-embed')) customElements.define('aem-embed', AEMEmbed);
 
-// development aid on the host page: which system rendered each component (localhost by default)
+// development aid on the host page: which system rendered each component (on by default; ?sources=off hides)
 import(`${CODE_BASE}/scripts/source-labels.js`).then(({ default: showSourceLabels }) => showSourceLabels());
 
 export default AEMEmbed;

@@ -26,7 +26,7 @@ This folder is published to EDS as the root of the mirror repository `sarthakwor
 |---|---|
 | `scripts/aem-embed.js` | `<aem-embed>` web component ([aem.live/docs/aem-embed](https://www.aem.live/docs/aem-embed)): renders `/nav` and `/footer` with their block code inside a shadow root on AEM pages |
 | `scripts/scripts.js` | Skips `loadPage()` when imported by the embed; **audience sections** (Section Metadata `audience: guests` / `members`) |
-| `scripts/source-labels.js` | Development aid: tags each component with its source (EDS, AEM, external); on by default on localhost, `?sources=on/off` |
+| `scripts/source-labels.js` | Development aid: tags each component with its source (EDS, AEM, external); on by default (never on Experience Workspace), `?sources=on/off` |
 | `scripts/session.js` | The private region: reads `/account.session.json` from AEM Publish (`private, no-store`), neutral fallback |
 | `blocks/header`, `blocks/footer` | Accept content handed over by the embed; the header greets signed-in members |
 | `blocks/adventures` | Cards from AEM Content Fragments via GraphQL persisted queries on the same domain |

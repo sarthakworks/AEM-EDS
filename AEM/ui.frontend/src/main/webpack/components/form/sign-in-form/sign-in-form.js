@@ -31,7 +31,7 @@ jQuery(function($) {
         }
     })();
 
-    /* Local development only: prefill the sample member account (ui.content.sample) on localhost */
+    /* Demo aid: prefill the sample member account (ui.content.sample) on every host */
     (function() {
         const username = $('#wknd-sign-in-form input[name="j_username"]');
         const password = $('#wknd-sign-in-form input[name="j_password"]');
